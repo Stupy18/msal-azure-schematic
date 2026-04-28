@@ -1,0 +1,34 @@
+<% if (!isStandalone) { %>
+import { Injectable } from '@angular/core';
+import {
+  HttpRequest,
+  HttpHandler,
+  HttpEvent,
+  HttpInterceptor,
+} from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { MsalInterceptor } from '@azure/msal-angular';
+
+// Attaches Bearer tokens to outgoing HTTP requests.
+// Azure AD app — Client ID: <%= clientId %> / Tenant ID: <%= tenantId %>
+@Injectable()
+export class AuthInterceptor implements HttpInterceptor {
+  constructor(private msalInterceptor: MsalInterceptor) {}
+
+  intercept(
+    request: HttpRequest<unknown>,
+    next: HttpHandler,
+  ): Observable<HttpEvent<unknown>> {
+    return this.msalInterceptor.intercept(request, next);
+  }
+}
+<% } else { %>
+import { HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { MsalInterceptor } from '@azure/msal-angular';
+
+// Attaches Bearer tokens to outgoing HTTP requests via MsalInterceptor.
+// Azure AD app — Client ID: <%= clientId %> / Tenant ID: <%= tenantId %>
+export const msalInterceptor: HttpInterceptorFn = (req, next) =>
+  inject(MsalInterceptor).intercept(req, { handle: next });
+<% } %>

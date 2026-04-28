@@ -1,0 +1,37 @@
+{
+  "name": "msal-azure-schematic",
+  "version": "1.0.0",
+  "description": "Angular schematic that wires up Microsoft Azure AD authentication (MSAL) into any existing Angular project.",
+  "keywords": [
+    "schematics",
+    "angular",
+    "msal",
+    "azure",
+    "authentication",
+    "ng-add"
+  ],
+  "author": "Stupariu Bogdan <stupariubogdan@gmail.com>",
+  "license": "MIT",
+  "schematics": "./src/collection.json",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && jasmine src/**/*_spec.js"
+  },
+  "dependencies": {
+    "typescript": "~5.9.2"
+  },
+  "devDependencies": {
+    "@angular-devkit/core": "^21.2.8",
+    "@angular-devkit/schematics": "^21.2.8",
+    "@schematics/angular": "^21.2.8",
+    "@types/jasmine": "~6.0.0",
+    "@types/node": "^20.17.19",
+    "jasmine": "^6.0.0"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=15.0.0",
+    "@angular/core": ">=15.0.0",
+    "@azure/msal-angular": "^5.2.1",
+    "@azure/msal-browser": "^5.8.0"
+  }
+}

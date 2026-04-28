@@ -1,0 +1,10 @@
+
+# Ignores TypeScript files, but keeps definitions and template files.
+*.ts
+!*.d.ts
+!*.ts.template
+
+# Editor / tool configuration
+.claude/
+.vscode/
+.idea/

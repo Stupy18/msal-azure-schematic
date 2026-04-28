@@ -1,0 +1,44 @@
+import {
+  IPublicClientApplication,
+  PublicClientApplication,
+  InteractionType,
+  BrowserCacheLocation,
+  LogLevel,
+} from '@azure/msal-browser';
+import {
+  MsalGuardConfiguration,
+  MsalInterceptorConfiguration,
+} from '@azure/msal-angular';
+
+export function MSALInstanceFactory(): IPublicClientApplication {
+  return new PublicClientApplication({
+    auth: {
+      clientId: '<%= clientId %>',
+      authority: 'https://login.microsoftonline.com/<%= tenantId %>',
+      redirectUri: window.location.origin,
+    },
+    cache: {
+      cacheLocation: BrowserCacheLocation.LocalStorage,
+    },
+    system: {
+      loggerOptions: {
+        loggerCallback: (_level: LogLevel, message: string) =>
+          console.log(message),
+        logLevel: LogLevel.Info,
+        piiLoggingEnabled: false,
+      },
+    },
+  });
+}
+
+export const msalGuardConfig: MsalGuardConfiguration = {
+  interactionType: InteractionType.Redirect,
+  authRequest: { scopes: ['user.read'] },
+};
+
+export const msalInterceptorConfig: MsalInterceptorConfiguration = {
+  interactionType: InteractionType.Redirect,
+  protectedResourceMap: new Map([
+    ['https://graph.microsoft.com/', ['user.read']],
+  ]),
+};

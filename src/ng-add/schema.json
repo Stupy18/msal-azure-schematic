@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "MsalAzureSchematicSchema",
+  "title": "MSAL Azure Schematic",
+  "type": "object",
+  "properties": {
+    "clientId": {
+      "type": "string",
+      "description": "Azure AD Application (client) ID.",
+      "x-prompt": "What is your Azure AD Client ID?"
+    },
+    "tenantId": {
+      "type": "string",
+      "description": "Azure AD Directory (tenant) ID.",
+      "x-prompt": "What is your Azure AD Tenant ID?"
+    }
+  },
+  "required": ["clientId", "tenantId"]
+}

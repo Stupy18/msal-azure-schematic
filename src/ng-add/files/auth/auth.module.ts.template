@@ -1,0 +1,79 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { HTTP_INTERCEPTORS } from '@angular/common/http';
+import {
+  MsalModule,
+  MsalService,
+  MsalGuard,
+  MsalInterceptor,
+  MsalBroadcastService,
+  MsalRedirectComponent,
+} from '@azure/msal-angular';
+import {
+  PublicClientApplication,
+  InteractionType,
+  BrowserCacheLocation,
+  LogLevel,
+} from '@azure/msal-browser';
+
+const isIE =
+  window.navigator.userAgent.indexOf('MSIE ') > -1 ||
+  window.navigator.userAgent.indexOf('Trident/') > -1;
+
+export function loggerCallback(_logLevel: LogLevel, message: string): void {
+  console.log(message);
+}
+
+@NgModule({
+  declarations: [],
+  imports: [
+    CommonModule,
+    MsalModule.forRoot(
+      new PublicClientApplication({
+        auth: {
+          clientId: '<%= clientId %>',
+          authority: 'https://login.microsoftonline.com/<%= tenantId %>',
+          redirectUri: window.location.origin,
+        },
+        cache: {
+          cacheLocation: BrowserCacheLocation.LocalStorage,
+          storeAuthStateInCookie: isIE,
+        },
+        system: {
+          loggerOptions: {
+            loggerCallback,
+            logLevel: LogLevel.Info,
+            piiLoggingEnabled: false,
+          },
+        },
+      }),
+      {
+        interactionType: InteractionType.Redirect,
+        authRequest: {
+          scopes: ['user.read'],
+        },
+      },
+      {
+        interactionType: InteractionType.Redirect,
+        protectedResourceMap: new Map([
+          ['https://graph.microsoft.com/', ['user.read']],
+        ]),
+      },
+    ),
+  ],
+  providers: [
+    MsalService,
+    MsalGuard,
+    MsalBroadcastService,
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: MsalInterceptor,
+      multi: true,
+    },
+  ],
+  exports: [MsalModule],
+})
+export class AuthModule {
+  // clientId: <%= clientId %>
+  // tenantId: <%= tenantId %>
+}
