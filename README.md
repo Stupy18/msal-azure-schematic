@@ -52,14 +52,14 @@ Running `ng add msal-azure-schematic` in your Angular project will:
 
 ## Installation & usage
 
-### Option A -install from npm
+### Option A - install from GitHub
 
 ```bash
 cd your-angular-project
-ng add msal-azure-schematic
+ng add git+https://github.com/Stupy18/msal-azure-schematic.git
 ```
 
-### Option B -install locally from a packed tarball
+### Option B - install locally from a packed tarball
 
 ```bash
 # 1. Build and pack the schematic
