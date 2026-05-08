@@ -65,7 +65,7 @@ function addDependencies() {
         const pkgPath = 'package.json';
         const buffer = tree.read(pkgPath);
         if (!buffer) {
-            throw new Error('Could not read package.json — is this an Angular project?');
+            throw new Error('Could not read package.json -is this an Angular project?');
         }
         const pkg = JSON.parse(buffer.toString('utf-8'));
         pkg.dependencies = (_a = pkg.dependencies) !== null && _a !== void 0 ? _a : {};
@@ -227,7 +227,7 @@ function patchEnvironment(options) {
             envPath = findFile(tree, 'src/environments/environment.ts', 'src/environments/environment.development.ts');
         }
         catch (_e) {
-            // Neither candidate exists — create the canonical file
+            // Neither candidate exists -create the canonical file
             envPath = 'src/environments/environment.ts';
             tree.create(envPath, `export const environment = {\n  production: false,\n${msalBlock}\n};\n`);
             return tree;
@@ -253,7 +253,7 @@ const MODULE_LOGIN_BLOCK = `<!-- MSAL: login/logout controls -->\n` +
     `  <button *ngIf="isLoggedIn" (click)="logout()">Logout</button>\n` +
     `  <span *ngIf="isLoggedIn" class="user-info">Welcome!</span>\n` +
     `</div>\n\n`;
-// Uses Angular 17+ built-in control flow (@if) — no NgIf import needed
+// Uses Angular 17+ built-in control flow (@if) -no NgIf import needed
 const STANDALONE_LOGIN_BLOCK = `<!-- MSAL: login/logout controls -->\n` +
     `<div class="auth-container">\n` +
     `  @if (!isLoggedIn) {\n` +

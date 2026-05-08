@@ -18,25 +18,25 @@ Running `ng add msal-azure-schematic` in your Angular project will:
 
 | Step | What changes |
 |------|-------------|
-| Generate | `auth/auth.module.ts` — `MsalModule.forRoot()` configuration |
-| Generate | `auth/auth.guard.ts` — functional `CanActivateFn` guard |
-| Generate | `auth/auth.interceptor.ts` — class-based `HttpInterceptor` wrapper |
-| Patch | `app.module.ts` (or `app-module.ts`) — imports `AuthModule`, adds `MsalRedirectComponent` to `bootstrap` |
-| Patch | `environment.ts` (or `environment.development.ts`) — adds `msalConfig` block |
-| Patch | `app.component.html` (or `app.html`) — prepends login/logout button block |
-| Patch | `app.component.ts` (or `app.ts`) — injects `MsalService`, adds `isLoggedIn`, `login()`, `logout()` |
+| Generate | `auth/auth.module.ts` -`MsalModule.forRoot()` configuration |
+| Generate | `auth/auth.guard.ts` -functional `CanActivateFn` guard |
+| Generate | `auth/auth.interceptor.ts` -class-based `HttpInterceptor` wrapper |
+| Patch | `app.module.ts` (or `app-module.ts`) -imports `AuthModule`, adds `MsalRedirectComponent` to `bootstrap` |
+| Patch | `environment.ts` (or `environment.development.ts`) -adds `msalConfig` block |
+| Patch | `app.component.html` (or `app.html`) -prepends login/logout button block |
+| Patch | `app.component.ts` (or `app.ts`) -injects `MsalService`, adds `isLoggedIn`, `login()`, `logout()` |
 
 ### Standalone projects
 
 | Step | What changes |
 |------|-------------|
-| Generate | `auth/auth.config.ts` — exports `MSALInstanceFactory`, `msalGuardConfig`, `msalInterceptorConfig` |
-| Generate | `auth/auth.guard.ts` — functional `CanActivateFn` guard (same as module-based) |
-| Generate | `auth/auth.interceptor.ts` — functional `HttpInterceptorFn` wrapper around `MsalInterceptor` |
-| Patch | `app.config.ts` — adds `importProvidersFrom(MsalModule.forRoot(...))` and `provideHttpClient(withInterceptors([msalInterceptor]))` |
-| Patch | `environment.ts` (or `environment.development.ts`) — adds `msalConfig` block |
-| Patch | `app.component.html` (or `app.html`) — prepends login/logout button block (uses `@if` control flow) |
-| Patch | `app.component.ts` (or `app.ts`) — injects `MsalService`, adds `isLoggedIn`, `login()`, `logout()` |
+| Generate | `auth/auth.config.ts` -exports `MSALInstanceFactory`, `msalGuardConfig`, `msalInterceptorConfig` |
+| Generate | `auth/auth.guard.ts` -functional `CanActivateFn` guard (same as module-based) |
+| Generate | `auth/auth.interceptor.ts` -functional `HttpInterceptorFn` wrapper around `MsalInterceptor` |
+| Patch | `app.config.ts` -adds `importProvidersFrom(MsalModule.forRoot(...))` and `provideHttpClient(withInterceptors([msalInterceptor]))` |
+| Patch | `environment.ts` (or `environment.development.ts`) -adds `msalConfig` block |
+| Patch | `app.component.html` (or `app.html`) -prepends login/logout button block (uses `@if` control flow) |
+| Patch | `app.component.ts` (or `app.ts`) -injects `MsalService`, adds `isLoggedIn`, `login()`, `logout()` |
 
 ---
 
@@ -52,14 +52,14 @@ Running `ng add msal-azure-schematic` in your Angular project will:
 
 ## Installation & usage
 
-### Option A — install from npm
+### Option A -install from npm
 
 ```bash
 cd your-angular-project
 ng add msal-azure-schematic
 ```
 
-### Option B — install locally from a packed tarball
+### Option B -install locally from a packed tarball
 
 ```bash
 # 1. Build and pack the schematic
